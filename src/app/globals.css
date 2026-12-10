@@ -1,26 +1,241 @@
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --color-forest-950: var(--forest-950);
+  --color-forest-900: var(--forest-900);
+  --color-forest-800: var(--forest-800);
+  --color-forest-600: var(--forest-600);
+  --color-sage-400: var(--sage-400);
+  --color-lime-200: var(--lime-200);
+  --color-mist-100: var(--mist-100);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-foreground: var(--foreground);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --color-info: var(--info);
+  --color-chart-actual: var(--chart-actual);
+  --color-chart-estimated: var(--chart-estimated);
+  --color-chart-residual-positive: var(--chart-residual-positive);
+  --color-chart-residual-negative: var(--chart-residual-negative);
+  --color-chart-grid: var(--chart-grid);
+  --color-muted: var(--surface-secondary);
+  --color-secondary: var(--surface-secondary);
+  --color-secondary-foreground: var(--foreground);
+  --color-input: var(--border-strong);
+  --radius-xs: var(--aeris-radius-xs);
+  --radius-sm: var(--aeris-radius-sm);
+  --radius-md: var(--aeris-radius-md);
+  --radius-lg: var(--aeris-radius-lg);
+  --radius-xl: var(--aeris-radius-xl);
+  --container-shell: var(--container-width);
+  --container-shell-wide: var(--container-wide);
+  --spacing-page: var(--page-padding);
+  --spacing-section: var(--section-spacing);
+  --ease-out: var(--aeris-ease-out);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  /* Brand */
+  --forest-950: #102a22;
+  --forest-900: #183e32;
+  --forest-800: #234c3c;
+  --forest-600: #466b56;
+  --sage-400: #86a992;
+  --lime-200: #d8ebb1;
+  --mist-100: #e5eadd;
+
+  /* Surfaces */
+  --background: #f5f6f2;
+  --surface: #ffffff;
+  --surface-secondary: #e5eadd;
+
+  /* Typography */
+  --foreground: #18201c;
+  --text-secondary: #506158;
+  --text-muted: #68776d;
+
+  /* Interactive */
+  --primary: #183e32;
+  --primary-foreground: #ffffff;
+  --primary-hover: #234c3c;
+  --accent: #d8ebb1;
+  --border: #d9dfd5;
+  --border-strong: #8b9a90;
+  --ring: #36694f;
+
+  /* Semantic */
+  --success: #216b4b;
+  --warning: #936015;
+  --destructive: #b42318;
+  --info: #365e80;
+
+  /* Charts */
+  --chart-actual: #183e32;
+  --chart-estimated: #658b72;
+  --chart-residual-positive: #936015;
+  --chart-residual-negative: #547d9d;
+  --chart-grid: #d9dfd5;
+
+  /* Radius */
+  --aeris-radius-xs: 4px;
+  --aeris-radius-sm: 6px;
+  --aeris-radius-md: 8px;
+  --aeris-radius-lg: 12px;
+  --aeris-radius-xl: 16px;
+
+  /* Layout */
+  --container-width: 1280px;
+  --container-wide: 1440px;
+  --page-padding: clamp(16px, 4vw, 64px);
+  --section-spacing: clamp(48px, 8vw, 128px);
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-normal: 200ms;
+  --duration-slow: 300ms;
+  --aeris-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), sans-serif;
+}
+
+.metric,
+table,
+input[type="number"] {
+  font-family: var(--font-geist-mono), monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 1;
+  top: 1rem;
+  left: var(--page-padding);
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+}
+
+.shell {
+  width: 100%;
+  max-width: var(--container-width);
+  margin-inline: auto;
+  padding-inline: var(--page-padding);
+}
+
+.site-header {
+  border-bottom: 1px solid var(--border);
+}
+
+.shell-nav,
+.nav-links,
+.footer-content {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+}
+
+.shell-nav {
+  padding-block: 0.75rem;
+}
+
+.wordmark {
+  color: var(--primary);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: -0.075em;
+}
+
+.nav-links {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.nav-links a,
+.estimation-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.nav-links a:hover,
+.site-footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.estimation-link {
+  padding-inline: 1rem;
+  border-radius: var(--aeris-radius-xs);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color var(--duration-fast) var(--aeris-ease-out);
+}
+
+.estimation-link:hover {
+  background: var(--primary-hover);
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+.footer-content {
+  padding-block: 1.5rem;
+}
+
+.site-footer a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--primary);
+}
+
+@media (max-width: 42rem) {
+  .nav-links {
+    order: 1;
+    width: 100%;
+    column-gap: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+    scroll-behavior: auto;
+  }
 }
